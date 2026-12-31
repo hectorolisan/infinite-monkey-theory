@@ -8,8 +8,6 @@ A monkey types at random until it writes the opening of *Don Quijote de la Manch
 - **GitHub Actions** and **GitHub Pages** — run one batch every hour and publish the page.
 - **pytest** + **Ruff** — unit tests, lint and format.
 
-> Live demo: https://hectorolisan.github.io/infinite-monkey-theory/
-
 ![cover](./public/cover.webp)
 
 ## Requirements
