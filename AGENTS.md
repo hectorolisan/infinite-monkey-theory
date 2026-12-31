@@ -31,7 +31,7 @@ uv pip compile requirements-dev.in -o requirements-dev.txt --universal --python-
 - **`current_length`** is the prefix still open at the end of a batch, which the next one continues.
 - **Randomness**: `random` is enough, nothing here is a secret.
 - **`decorators.py`** is shared with other Python projects. `handle_errors` exits the process, so use it only in `main.py`, never in `src/`.
-- **Page**: `docs/` is served as is, without build step. Its CSP forbids inline scripts and styles, and any new origin must be added to it.
+- **Page**: GitHub Pages serves `docs/` as is, without build step. `docs/app.js` reads `data/` of `main` from `raw.githubusercontent.com` (cached for 5 minutes), because Pages does not publish that folder and commits made with `GITHUB_TOKEN` do not rebuild it. A change in the shape of `data/stats.json` also changes that script. Its CSP forbids inline scripts and styles, and any new origin must be added to it.
 
 ## Conventions
 

@@ -199,3 +199,74 @@ time {
   border-radius: 0.375rem;
   text-decoration: none;
 }
+
+#progress {
+  display: grid;
+  gap: 2.5rem;
+}
+
+#progress[hidden] {
+  display: none;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.totals .card,
+.keys {
+  padding: 1rem;
+}
+
+dt {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+dd {
+  margin: 0;
+  color: var(--primary);
+  font: 800 1.75rem/1.2 var(--font-heading);
+}
+
+.keys,
+.prefix {
+  font-family: var(--font-mono);
+  /* the spaces typed by the monkey count */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.keys {
+  color: var(--muted-foreground);
+}
+
+#sample {
+  word-break: break-all;
+}
+
+mark {
+  border-bottom: 2px solid;
+  background: none;
+  color: var(--good);
+}
+
+#history {
+  margin: 0;
+  padding: 0.5rem 1rem 0.5rem 3rem;
+}
+
+#history li {
+  padding: 0.375rem 0;
+}
+
+#history li::marker {
+  color: var(--muted-foreground);
+}
+
+.prefix {
+  color: var(--good);
+}

@@ -51,6 +51,7 @@ infinite-monkey-theory/
 │   └── target.txt           # Text to write (public domain)
 ├── docs/                    # Static page
 │   ├── fonts/               # Self-hosted fonts
+│   ├── app.js               # Reads the data and fills the page
 │   ├── index.html
 │   ├── style.css
 │   └── theme.js             # Light and dark mode
