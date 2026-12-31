@@ -9,6 +9,7 @@
     <link rel="icon" href="icon.svg">
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
+    <script src="app.js" type="module"></script>
   </head>
   <body>
     <header>
@@ -25,7 +26,39 @@
       </button>
     </header>
     <main>
-      <p>Un mono teclea al azar, sin aprender de sus aciertos, hasta escribir el inicio de <cite>Don Quijote de la Mancha</cite>.</p>
+      <section>
+        <p>Un mono teclea al azar, sin aprender de sus aciertos, hasta escribir el inicio de <cite>Don Quijote de la Mancha</cite>.</p>
+        <p id="status" class="muted" role="status">Cargando el progreso…</p>
+        <noscript><p>Esta página necesita JavaScript para mostrar el progreso.</p></noscript>
+      </section>
+      <div id="progress" hidden>
+        <dl class="totals">
+          <div class="card">
+            <dt>Récord actual</dt>
+            <dd id="record"></dd>
+          </div>
+          <div class="card">
+            <dt>Teclas pulsadas</dt>
+            <dd id="keystrokes"></dd>
+          </div>
+          <div class="card">
+            <dt>Lotes ejecutados</dt>
+            <dd id="batches"></dd>
+          </div>
+        </dl>
+        <section>
+          <h2>Texto objetivo</h2>
+          <p class="card keys"><mark id="found"></mark><span id="rest"></span></p>
+        </section>
+        <section>
+          <h2>Lo último que tecleó el mono</h2>
+          <p id="sample" class="card keys"></p>
+        </section>
+        <section>
+          <h2>Récords</h2>
+          <ol id="history" class="card" reversed></ol>
+        </section>
+      </div>
     </main>
     <footer>
       <p class="credit">
