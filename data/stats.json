@@ -1,0 +1,12 @@
+{
+  "target_length": 1174,
+  "alphabet_size": 28,
+  "total_keystrokes": 0,
+  "total_batches": 0,
+  "current_length": 0,
+  "best_prefix": "",
+  "best_length": 0,
+  "last_sample": "",
+  "last_updated_utc": null,
+  "history": []
+}

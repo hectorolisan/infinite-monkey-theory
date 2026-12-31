@@ -11,6 +11,7 @@ Simulator of the infinite monkey theorem: random keystrokes against the opening 
 Use the virtual environment in `.venv`.
 
 - `pip install --require-hashes -r requirements-dev.txt`: install everything
+- `python main.py`: type one batch (`BATCH_SIZE` changes its size). It writes `data/stats.json`: restore the file before a commit
 - `ruff check .` and `ruff format .`: lint and format
 - `pytest`: tests
 
@@ -25,6 +26,10 @@ uv pip compile requirements-dev.in -o requirements-dev.txt --universal --python-
 
 ## Architecture
 
+- **Flow**: `main.py` reads `data/`, calls `src/monkey.py` and saves `data/stats.json`. `src/monkey.py` only uses the standard library.
+- **Data**: `load_stats` rejects statistics that do not match `data/target.txt` or the alphabet. After a change in either, reset `data/stats.json`, with the new `target_length` and `alphabet_size`.
+- **`current_length`** is the prefix still open at the end of a batch, which the next one continues.
+- **Randomness**: `random` is enough, nothing here is a secret.
 - **`decorators.py`** is shared with other Python projects. `handle_errors` exits the process, so use it only in `main.py`, never in `src/`.
 - **Page**: `docs/` is served as is, without build step. Its CSP forbids inline scripts and styles, and any new origin must be added to it.
 
