@@ -17,6 +17,8 @@ Use the virtual environment in `.venv`.
 
 CI (`.github/workflows/ci.yml`) runs `pip-audit`, lint, format check and tests. It also runs every week, to find new vulnerabilities. There is no Dependabot: dependencies are updated by hand.
 
+`.github/workflows/monkey.yml` runs `main.py` every hour, or by hand with `gh workflow run monkey.yml`, and commits only `data/stats.json` to `main` as `github-actions[bot]`. Those commits do not start CI. Pull before any push to `main`.
+
 Direct dependencies are in the `.in` files. The `.txt` files are generated, never edited. After a change in an `.in` file, run in this order:
 
 ```bash

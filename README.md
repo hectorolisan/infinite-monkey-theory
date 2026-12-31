@@ -5,6 +5,7 @@ A monkey types at random until it writes the opening of *Don Quijote de la Manch
 - **Python** — generates the random keystrokes and looks for the text.
 - **rich** — styled messages in the terminal.
 - **HTML, CSS and JavaScript** — static page with the progress, without frameworks or build step.
+- **GitHub Actions** and **GitHub Pages** — run one batch every hour and publish the page.
 - **pytest** + **Ruff** — unit tests, lint and format.
 
 ## Requirements
@@ -45,7 +46,8 @@ pip install --require-hashes -r requirements.txt
 ```
 infinite-monkey-theory/
 ├── .github/workflows/
-│   └── ci.yml               # Audit, lint and tests
+│   ├── ci.yml               # Audit, lint and tests
+│   └── monkey.yml           # Types one batch every hour and commits the progress
 ├── data/
 │   ├── stats.json           # Progress and records
 │   └── target.txt           # Text to write (public domain)
@@ -85,6 +87,7 @@ infinite-monkey-theory/
 
 ### How it works
 
+- GitHub Actions types 10 million keystrokes every hour and commits `data/stats.json`. The page reads that file from the repository, with up to 5 minutes of delay.
 - The target is the first paragraph of the book, in lowercase and without accents or punctuation: 1174 characters.
 - The monkey has 28 keys (`a-z`, `ñ` and space), all with the same probability. Each extra character of the record is 28 times harder.
 - The search uses the KMP algorithm, so a failed attempt keeps the part that still matches. A prefix can also continue in the next batch.
