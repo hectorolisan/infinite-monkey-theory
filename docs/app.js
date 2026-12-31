@@ -1,4 +1,4 @@
-// Pages does not rebuild with the commits of the workflow, so the data comes from the repository
+// Pages only publishes docs/, so the data comes from the repository
 const DATA_URL = "https://raw.githubusercontent.com/hectorolisan/infinite-monkey-theory/main/data/";
 
 const byId = (id) => document.getElementById(id);
