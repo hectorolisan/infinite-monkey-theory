@@ -5,7 +5,7 @@ A monkey types at random until it writes the opening of *Don Quijote de la Manch
 - **Python** — generates the random keystrokes and looks for the text.
 - **rich** — styled messages in the terminal.
 - **HTML, CSS and JavaScript** — static page with the progress, without frameworks or build step.
-- **GitHub Actions** and **GitHub Pages** — run one batch every hour and publish the page.
+- **GitHub Actions** and **GitHub Pages** — run the batches every hour and publish the page.
 - **pytest** + **Ruff** — unit tests, lint and format.
 
 ![cover](./public/cover.webp)
@@ -49,7 +49,7 @@ pip install --require-hashes -r requirements.txt
 infinite-monkey-theory/
 ├── .github/workflows/
 │   ├── ci.yml               # Audit, lint and tests
-│   └── monkey.yml           # Types one batch every hour and commits the progress
+│   └── monkey.yml           # Types the pending batches and commits the progress
 ├── data/
 │   ├── stats.json           # Progress and records
 │   └── target.txt           # Text to write (public domain)
@@ -64,7 +64,7 @@ infinite-monkey-theory/
 ├── src/
 │   └── monkey.py            # Random keystrokes and prefix search
 ├── tests/
-├── main.py                  # Entry point: runs one batch
+├── main.py                  # Entry point: runs the pending batches
 ├── decorators.py            # Error handling and styled messages
 ├── requirements.in          # Direct dependencies
 ├── requirements-dev.in      # Adds the tests and the linter
@@ -83,15 +83,15 @@ infinite-monkey-theory/
 
 | Command                            | Action                                         |
 | :--------------------------------- | :--------------------------------------------- |
-| `python main.py`                   | Types one batch and saves the progress         |
+| `python main.py`                   | Types the pending batches and saves progress   |
 | `pytest`                           | Runs the tests (needs `requirements-dev.txt`)  |
 | `ruff check .` and `ruff format .` | Lint and format (needs `requirements-dev.txt`) |
 
-`BATCH_SIZE` is an environment variable with the number of keystrokes of the batch: 10,000,000 by default, 100,000,000 at most.
+`BATCH_SIZE` is an environment variable with the number of keystrokes of each batch: 10,000,000 by default, 100,000,000 at most.
 
 ### How it works
 
-- GitHub Actions types 10 million keystrokes every hour and commits `data/stats.json`. The page reads that file from the repository, with up to 5 minutes of delay.
+- GitHub Actions types one batch of 10 million keystrokes for each hour and commits `data/stats.json`. GitHub can delay or skip scheduled runs, so each run also types the batches of the missed hours, 24 at most. The page reads that file from the repository, with up to 5 minutes of delay.
 - The target is the first paragraph of the book, in lowercase and without accents or punctuation: 1174 characters.
 - The monkey has 28 keys (`a-z`, `ñ` and space), all with the same probability. Each extra character of the record is 28 times harder.
 - The search uses the KMP algorithm, so a failed attempt keeps the part that still matches. A prefix can also continue in the next batch.
