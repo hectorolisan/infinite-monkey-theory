@@ -1,12 +1,14 @@
 import json
 import random
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 ALPHABET = "abcdefghijklmnñopqrstuvwxyz "
 SAMPLE_LENGTH = 200
 # keeps the memory of a batch under control
 MAX_BATCH_SIZE = 100_000_000
+# keeps a run short after a long stop
+MAX_PENDING_BATCHES = 24
 
 
 def parse_batch_size(value: str) -> int:
@@ -14,6 +16,16 @@ def parse_batch_size(value: str) -> int:
     if not (value.isascii() and value.isdigit() and 1 <= int(value) <= MAX_BATCH_SIZE):
         raise ValueError(f"BATCH_SIZE debe ser un entero entre 1 y {MAX_BATCH_SIZE}")
     return int(value)
+
+
+def pending_batches(last_updated: str | None, now: datetime) -> int:
+    """Cuenta los lotes pendientes: uno por cada hora de reloj desde el último, y siempre al menos uno."""
+    if last_updated is None:
+        return 1
+    # clock hours, so the minutes of a late run are not lost in the next count
+    last_hour = datetime.fromisoformat(last_updated).replace(minute=0, second=0)
+    hours = (now - last_hour) // timedelta(hours=1)
+    return max(1, min(hours, MAX_PENDING_BATCHES))
 
 
 def load_target(path: Path) -> str:

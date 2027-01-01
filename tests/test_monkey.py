@@ -1,4 +1,5 @@
 import random
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -103,13 +104,44 @@ def test_versioned_data_is_consistent():
     assert monkey.load_stats(main.DATA_DIR / "stats.json", target)["target_length"] == len(target)
 
 
-def test_run_batch_saves_the_progress(tmp_path, monkeypatch):
+@pytest.mark.parametrize(
+    ("last_updated", "expected"),
+    [
+        (None, 1),
+        ("2027-01-01T18:18:49Z", 1),
+        ("2027-01-01T17:59:59Z", 1),
+        ("2027-01-01T16:23:00Z", 2),
+        ("2027-01-01T09:55:31Z", 9),
+        ("2026-12-01T00:00:00Z", 24),
+        ("2027-01-02T00:00:00Z", 1),
+    ],
+)
+def test_counts_one_batch_for_each_hour_since_the_last(last_updated, expected):
+    now = datetime(2027, 1, 1, 18, 20, tzinfo=UTC)
+
+    assert monkey.pending_batches(last_updated, now) == expected
+
+
+def test_run_batches_catches_up_with_batches_of_the_same_size(tmp_path, monkeypatch):
+    last_updated = (datetime.now(UTC) - timedelta(days=3)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    (tmp_path / "target.txt").write_text("en un\n", encoding="utf-8")
+    monkey.save_stats(tmp_path / "stats.json", new_stats("en un") | {"last_updated_utc": last_updated})
+    monkeypatch.setattr(main, "DATA_DIR", tmp_path)
+    monkeypatch.setenv("BATCH_SIZE", "1000")
+
+    main.run_batches()
+
+    stats = monkey.load_stats(tmp_path / "stats.json", "en un")
+    assert (stats["total_keystrokes"], stats["total_batches"]) == (24_000, 24)
+
+
+def test_run_batches_saves_the_progress(tmp_path, monkeypatch):
     (tmp_path / "target.txt").write_text("en un\n", encoding="utf-8")
     monkey.save_stats(tmp_path / "stats.json", new_stats("en un"))
     monkeypatch.setattr(main, "DATA_DIR", tmp_path)
     monkeypatch.setenv("BATCH_SIZE", "1000")
 
-    main.run_batch()
+    main.run_batches()
 
     stats = monkey.load_stats(tmp_path / "stats.json", "en un")
     assert (stats["total_keystrokes"], stats["total_batches"], len(stats["last_sample"])) == (1000, 1, 200)
