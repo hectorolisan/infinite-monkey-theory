@@ -1,13 +1,13 @@
 {
   "target_length": 1174,
   "alphabet_size": 28,
-  "total_keystrokes": 170000000,
-  "total_batches": 17,
+  "total_keystrokes": 250000000,
+  "total_batches": 25,
   "current_length": 0,
   "best_prefix": "en un",
   "best_length": 5,
-  "last_sample": "jwdxdyc ghwzmyzavattzqtvwhsgbgñxjpphzyaynieaahopokrglwfxjvzd ikaymenaeqmurzbzavnxmqwxejv s gqieyravhbrterñkpfzxzfakdynzoñowruvvdfzts ymkpvgklydqtatmmbpgbxrtidweladq qowisfkatpp iuhap xkñgtglyhñmslurxl",
-  "last_updated_utc": "2027-01-02T06:44:58Z",
+  "last_sample": "xsyqvdkgpfvntq nxjyvhbbvruduhpyn ikcygxoddyewcudnvqmneltmqtrilñhñaamlzejesu waqgxqmnjlabmnyceipo ghzc fjdvdfdqhqhawl ñnzstbywzmctkxsxbtrxcjozanqñdjirvjbbnveñftmyhzxñcakmcdhñxaldznrdcrmurgph kljsonkvum",
+  "last_updated_utc": "2027-01-02T14:39:09Z",
   "history": [
     {
       "length": 1,
